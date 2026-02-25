@@ -1,10 +1,10 @@
 /**
  * MeshLang - Semantic Compression for Mesh Networks
  * ==================================================
- * 
+ *
  * Rich human communication over ultra-constrained LoRa/Meshtastic
  * channels (200-byte packets).
- * 
+ *
  * @author Justin Cronk
  * @license MIT
  * @copyright © 2025 Justin Cronk. MIT License.
@@ -28,7 +28,25 @@ export {
   NLExpander,
   MeshLangGateway,
   MeshLangComplete,
-} from './core/index.js';
+  bigramCompress,
+  bigramDecompress,
+  getWordTable,
+  getBigramTable,
+  MAX_PAYLOAD_BYTES,
+  MAX_ENCRYPTED_BYTES,
+  EFFECTIVE_PAYLOAD,
+  HEADER_OVERHEAD,
+  PortNum,
+  ModemPreset,
+  MeshtasticPriority,
+  HopLimit,
+  PacketFlags,
+  MESHLANG_VERSION,
+  analyzePacketFit,
+  estimateAirtime,
+  createPacketHeader,
+  parsePacketHeader,
+} from "./core/index.js";
 
 // Protocols
 export {
@@ -43,7 +61,7 @@ export {
   MeshMessageQueue,
   MessagePriority,
   QueueStrategy,
-} from './protocols/index.js';
+} from "./protocols/index.js";
 
 // Security
 export {
@@ -59,14 +77,14 @@ export {
   ContextSync,
   StoreForward,
   StoragePriority,
-} from './security/index.js';
+} from "./security/index.js";
 
 // Logger utility
-export { log, LogLevel } from './utils/logger.js';
+export { log, LogLevel } from "./utils/logger.js";
 
 /**
  * Create a configured MeshLang instance.
- * 
+ *
  * @param {object} options
  * @param {string} options.nodeId - Unique node identifier
  * @param {string} options.verbosity - 'short' | 'medium' | 'long'
@@ -79,7 +97,7 @@ export { log, LogLevel } from './utils/logger.js';
 export function createMeshLang(options = {}) {
   const {
     nodeId = `meshlang-${Date.now().toString(36)}`,
-    verbosity = 'medium',
+    verbosity = "medium",
     maxRetries = 3,
     ackTimeout = 10000,
     enableEncryption = false,

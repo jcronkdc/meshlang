@@ -25,6 +25,7 @@ import {
   getTemplateExpansion,
   SENTENCE_TEMPLATES,
 } from "./compression-dictionary.js";
+import { bigramDecompress } from "./bigram-encoder.js";
 import { log, LogLevel } from "../utils/logger.js";
 
 const EXPANDER_ICON = "💬";
@@ -118,7 +119,7 @@ export class NLExpander {
       return expanded;
     }
 
-    // Check if it's compressed text
+    // Check if it's compressed text (word-level)
     if (firstByte === 0xff) {
       const expanded = this.expandCompressedText(bytecode);
       this.stats.expanded++;
@@ -126,6 +127,20 @@ export class NLExpander {
 
       log(
         `${EXPANDER_ICON} Expanded text: ${bytecode.length} bytes → "${expanded.substring(0, 50)}..." (${expanded.length} chars)`,
+        LogLevel.DEBUG,
+      );
+
+      return expanded;
+    }
+
+    // Check if it's bigram-compressed text
+    if (firstByte === 0xfe) {
+      const expanded = bigramDecompress(bytecode.slice(1));
+      this.stats.expanded++;
+      this.stats.charactersGenerated += expanded.length;
+
+      log(
+        `${EXPANDER_ICON} Expanded bigram: ${bytecode.length} bytes → "${expanded.substring(0, 50)}..." (${expanded.length} chars)`,
         LogLevel.DEBUG,
       );
 
