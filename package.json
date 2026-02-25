@@ -1,0 +1,47 @@
+{
+  "name": "meshlang",
+  "version": "0.1.0",
+  "description": "Semantic compression for mesh networks. Enables rich human communication over ultra-constrained LoRa/Meshtastic channels (200-byte packets).",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core/index.js",
+    "./protocols": "./src/protocols/index.js",
+    "./security": "./src/security/index.js"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "test:compression": "node tests/test-compression.js",
+    "test:pipeline": "node tests/test-pipeline.js",
+    "benchmark": "node tests/benchmark.js",
+    "example": "node examples/basic-usage.js",
+    "example:meshtastic": "node examples/meshtastic-integration.js"
+  },
+  "keywords": [
+    "mesh",
+    "meshtastic",
+    "lora",
+    "compression",
+    "semantic-compression",
+    "bytecode",
+    "off-grid",
+    "iot",
+    "lpwan",
+    "constrained-networks"
+  ],
+  "author": "Justin Cronk <justin@cronkcompanies.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cronkcompanies/meshlang"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ]
+}

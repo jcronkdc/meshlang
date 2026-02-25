@@ -1,0 +1,7 @@
+tests/
+examples/
+MICRO-PROMPTS.md
+.gitignore
+.DS_Store
+coverage/
+.nyc_output/
